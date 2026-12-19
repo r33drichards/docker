@@ -45,7 +45,9 @@ fi
 
 # Space for further configs
 
-# Topic limit 128 KiB. config.sh is included before inspircd.conf's
+# Topic limit 1536 (maxline 2048). 128 KiB was tried (#24/#25): setting a
+# 128 KiB topic disconnected the WeeChat codex bridge; 1000 chars verified OK.
+# config.sh is included before inspircd.conf's
 # <limits> tag and InspIRCd uses only the first <limits> tag, so this
 # must replicate every limit from inspircd.conf. This also applies
 # when the persistent volume's inspircd.conf is user-customised and
@@ -53,6 +55,6 @@ fi
 cat <<'LIMITS'
 <limits maxaway="200" maxchan="60" maxhost="64" maxuser="10"
         maxkey="30" maxkick="300" maxmodes="20" maxnick="30"
-        maxquit="300" maxreal="130" maxline="131584"
-        maxtopic="131072">
+        maxquit="300" maxreal="130" maxline="2048"
+        maxtopic="1536">
 LIMITS
