@@ -55,6 +55,6 @@ fi
 cat <<'LIMITS'
 <limits maxaway="200" maxchan="60" maxhost="64" maxuser="10"
         maxkey="30" maxkick="300" maxmodes="20" maxnick="30"
-        maxquit="300" maxreal="130" maxline="2048"
-        maxtopic="1536">
+        maxquit="300" maxreal="130" maxline="131584"
+        maxtopic="131072">
 LIMITS
