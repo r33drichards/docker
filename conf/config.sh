@@ -44,3 +44,15 @@ if [ -d /run/secrets ]; then
 fi
 
 # Space for further configs
+
+# Topic limit 128 KiB. config.sh is included before inspircd.conf's
+# <limits> tag and InspIRCd uses only the first <limits> tag, so this
+# must replicate every limit from inspircd.conf. This also applies
+# when the persistent volume's inspircd.conf is user-customised and
+# checksum-seeding does not overwrite it.
+cat <<'LIMITS'
+<limits maxaway="200" maxchan="60" maxhost="64" maxuser="10"
+        maxkey="30" maxkick="300" maxmodes="20" maxnick="30"
+        maxquit="300" maxreal="130" maxline="131584"
+        maxtopic="131072">
+LIMITS
